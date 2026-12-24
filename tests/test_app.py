@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from streamlit.testing.v1 import AppTest
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
 def make_app() -> AppTest:
-    return AppTest.from_file("app.py", default_timeout=120).run()
+    return AppTest.from_file(str(PROJECT_ROOT / "app.py"), default_timeout=120).run()
 
 
 def control(app: AppTest, kind: str, key: str):
@@ -29,7 +33,9 @@ def test_default_dashboard_is_populated_without_exceptions():
     assert not app.exception
     assert app.title[0].value == "Customer Segmentation Hub"
     assert [metric.value for metric in app.metric] == ["0.366", "0.995", "8.83%", "0.398"]
-    assert "Synthetic demonstration" in all_text(app)
+    rendered_text = all_text(app).casefold()
+    assert "synthetic demonstration" in rendered_text
+    assert "educational simulation" in rendered_text
     assert "Fixed customers · seed 42 · 3,000 records · K=3" in all_text(app)
 
 
