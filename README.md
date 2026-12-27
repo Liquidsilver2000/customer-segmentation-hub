@@ -8,6 +8,10 @@ This standalone Streamlit project explores that decision with 3,000 fictional cu
 
 ![Customer Segmentation Hub dashboard](assets/screenshots/dashboard.png)
 
+
+![Analytical workflow](assets/screenshots/02_analytical_workflow.png)
+
+*Analytical workflow: representative analytical results from the application.*
 ## Start with the guided experiment
 
 1. Launch the app; it opens directly to the populated three-cluster dashboard.
@@ -149,3 +153,5 @@ customer-segmentation-hub/
 - PCA distorts distances for two-dimensional display. The heatmap uses means of the six standardized model features, not PCA coordinates.
 - Stability across random initializations is not stability across time, samples, features, or business conditions.
 - Silhouette and hidden-group ARI describe different properties; neither establishes actionability or marketing value.
+
+![Guided experiment comparison](assets/screenshots/experiment.png)
